@@ -1,30 +1,69 @@
 /* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap');
+
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f4f7f6;
+    margin: 0;
+    padding: 0;
+    font-family: 'Outfit', sans-serif;
+    /* Fondo con gradiente que se siente más profundo */
+    background: #050505;
+    background-image: 
+        radial-gradient(at 0% 0%, #1e1b4b 0px, transparent 50%),
+        radial-gradient(at 100% 100%, #172554 0px, transparent 50%);
+    height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    margin: 0;
+    color: white;
 }
 
-.container {
-    background: white;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+.card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3.5rem;
+    border-radius: 40px;
     text-align: center;
-    max-width: 400px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: entrance 1s ease-out;
+}
+
+/* Efecto de elevación al pasar el mouse */
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 40px 70px rgba(56, 189, 248, 0.2);
 }
 
 h1 {
-    color: #333;
-    font-size: 1.5rem;
-    margin-bottom: 1rem;
+    font-size: 3rem;
+    margin: 0.5rem 0;
+    /* Brillo en el texto */
+    text-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+    color: #f0f9ff;
 }
 
 p {
-    color: #666;
-    line-height: 1.6;
+    color: #94a3b8;
+    margin-bottom: 2rem;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+.badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    color: #000;
+    padding: 0.6rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+@keyframes entrance {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
 }
